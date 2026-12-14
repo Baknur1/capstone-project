@@ -1,125 +1,129 @@
 # Multilingual Academic Policy RAG Assistant (AITU Handbook Platform)
 
-[![Project: Capstone](https://img.shields.io/badge/Project-Capstone-blue.svg)](#)
-[![Track: Track B](https://img.shields.io/badge/Track-Engineering%20Governance-orange.svg)](#)
-[![License: Academic](https://img.shields.io/badge/License-Academic-lightgrey.svg)](#)
+[![CLO: CLO1 & CLO3](https://img.shields.io/badge/CLO-CLO1%20%26%20CLO3-blue.svg)](#1-clo1--clo3-submission-evidence-package)
+[![Track B: Engineering Governance](https://img.shields.io/badge/Track%20B-Engineering%20Governance%20%26%20Zero--Defect-orange.svg)](#4-branching-pr--track-b-governance-policy)
+[![Protected Branch: main](https://img.shields.io/badge/main-Protected%20(0%20Direct%20Pushes)-brightgreen.svg)](#4-branching-pr--track-b-governance-policy)
 
-> **Development and evaluation of a multilingual (Russian/Kazakh/English) Retrieval-Augmented Generation assistant for answering student questions based on university regulations and academic policies**  
-> *«Разработка и оценка трехязычного (русский/казахский/английский) RAG-ассистента для ответов на вопросы студентов на основе нормативных документов и академических регламентов университета»*  
-> *«Университеттің нормативтік құжаттары мен академиялық ережелері негізінде студенттердің сұрақтарына жауап беретін үш тілді (орыс/қазақ/ағылшын) RAG-көмекшіні әзірлеу және бағалау»*
+> **Development and evaluation of a multilingual (Russian/Kazakh/English) Retrieval-Augmented Generation assistant for answering student questions based on university regulations and academic policies.**
 
 ---
 
-## 1. Project Overview & Problem Statement
+## 1. CLO1 & CLO3 Submission Evidence Package
 
-### 1.1. Problem Statement
-At **Astana IT University (AITU)**, official academic regulations, policies, grading scales, and examination procedures are published primarily in English, whereas the student body predominantly seeks advice and submits inquiries in Kazakh and Russian. Furthermore, these critical rules are dispersed across dozens of multi-page PDF documents. As a consequence:
-1. **Information Asymmetry & Search Overhead:** Students struggle to locate up-to-date regulations, frequently relying on informal peer advice or unverified chat rumors.
-2. **Staff Overload:** Academic advisors, curating faculty, and the Dean's Office spend upwards of 35–40% of their time answering recurring, standard procedural questions, especially during midterm examinations, registration, and final exam periods.
-3. **Shortcomings of Existing Tools:** Traditional university portal search engines rely on basic keyword matching that fails with natural language questions. General-purpose public AI assistants (e.g., ChatGPT) lack access to private, versioned university documents and inevitably produce plausible hallucinations.
-
-### 1.2. Proposed Solution
-This project implements a **comprehensive web platform** powered by a cross-lingual Retrieval-Augmented Generation (RAG) architecture. The platform acts as a unified digital assistant, providing students with verified, grounded, and cited answers to academic policy inquiries in Kazakh, Russian, and English, backed by an administrative moderation dashboard for university staff.
+| # | Required Deliverable | CLO Focus | Repository Artifact / Link |
+|---|---|---|---|
+| **1** | **Project Charter** (all 5 mandatory sections) | CLO1 | [docs/CHARTER.md](./docs/CHARTER.md) |
+| **2** | **Agreed MVP** (MoSCoW priorities, DoD & v2 deferral rationale) | CLO1 | [docs/MVP.md](./docs/MVP.md) |
+| **3** | **Prior-Work Snapshot** (baseline commit `5818c01`, prior assets & risks) | CLO3 | [docs/PRIOR_WORK.md](./docs/PRIOR_WORK.md) |
+| **4** | **Repository & Task Board Setup** (PR template, CI, QA checklist, board) | CLO3 | [.github/pull_request_template.md](./.github/pull_request_template.md) · [.github/workflows/governance-ci.yml](./.github/workflows/governance-ci.yml) · [docs/QA_CHECKLIST.md](./docs/QA_CHECKLIST.md) · [GitHub Projects Board](https://github.com/Baknur1/capstone-project/projects) |
+| **5** | **Individual Responsibilities (RACI / Ownership)** | CLO3 | [docs/RACI.md](./docs/RACI.md) |
+| **Audit** | **Full Traceability Matrix (`Charter -> Issue -> PR -> Commit`)** | CLO1, CLO3 | [docs/SUBMISSION_EVIDENCE.md](./docs/SUBMISSION_EVIDENCE.md) |
 
 ---
 
-## 2. Team Members & Responsibilities
+## 2. Project Overview & Problem Statement
 
-**Academic Institution:** Astana IT University (AITU)  
-**Department:** School of Software Engineering  
+At **Astana IT University (AITU)**, official academic regulations, grading scales, attendance thresholds (70% minimum attendance / 30% maximum absence limit), and examination procedures are published primarily in English across lengthy PDFs, whereas students predominantly submit inquiries in Kazakh and Russian.
+
+- **Search Friction:** Keyword search in **LMS Moodle AITU** and static portals fails on cross-lingual natural-language questions.
+- **Staff Overload:** Academic advisors and Dean's Office personnel spend 35–40% of their working hours answering recurring procedural questions.
+- **Hallucination Risk in General AI:** Public LLMs lack access to internal, version-controlled AITU documents and fabricate rules from external universities.
+
+**Proposed Solution:** A cross-lingual (KZ/RU/EN) Retrieval-Augmented Generation (RAG) web platform grounded strictly in 5 approved AITU regulatory documents, providing verifiable inline clause citations (`[Doc, Art. X.Y]`), anti-hallucination guardrails (`temperature=0.0` + refusal fallback), and integrated client-side academic calculators (70% attendance & trimester GPA).
+
+---
+
+## 3. Team Members & Responsibilities
+
+**Institution:** Astana IT University (AITU), School of Software Engineering  
 **Instructor / Product Owner:** Course Instructor
 
-| Contributor | Role & Specialization | Key Responsibilities |
-|---|---|---|
-| **Baknur Aitimbet** | **Full-Stack Development, RAG Integration & System Architecture** | • System architecture modeling and web platform design<br>• Frontend engineering (React, TailwindCSS, streaming chat UI, citation drawer)<br>• Asynchronous API Gateway & backend microservices (FastAPI)<br>• Session management, caching, and rate limiting (Redis)<br>• Administrative panel for document ingestion & validation<br>• Containerization (Docker) and CI/CD pipelines |
-| **Asylkhan Toilybekov** | **AI/NLP Engineering, Multilingual Vector Search & Retrieval Evaluation** | • Document ingestion pipeline (ETL, hierarchical legal text chunking)<br>• Multilingual dense embeddings evaluation (BGE-M3, Cohere Multilingual)<br>• Vector database configuration (Qdrant) and hybrid retrieval (Dense + BM25)<br>• Cross-Encoder re-ranking and anti-hallucination guardrails<br>• Quantitative benchmark creation (75 academic QA triples in KZ/RU/EN)<br>• RAG quality evaluation (Ragas framework: Faithfulness, Relevance, Recall) |
+| Contributor | GitHub | Role & Specialization | Primary Deliverables |
+|---|---|---|---|
+| **Baknur Aitimbet** | `@Baknur1` | Team Lead, Full-Stack Architecture & DevOps Governance | `CHARTER.md`, `MVP.md`, Branch Protection, PR template, CI workflow, FastAPI gateway (`src/backend/`), React UI & Citation Drawer, peer reviews |
+| **Asylkhan Toilybekov** | `@Asyk0405` | AI/NLP Engineering, Vector Retrieval, QA & Documentation | `PRIOR_WORK.md`, `RACI.md`, `README.md`, `SUBMISSION_EVIDENCE.md`, PDF ETL & hierarchical chunking, Qdrant + `BGE-M3` hybrid retrieval, 75-question Ragas benchmark, peer reviews |
+
+Full RACI ownership and unavailability handoff protocol: [docs/RACI.md](./docs/RACI.md).
 
 ---
 
-## 3. Technology Stack
+## 4. Branching, PR & Track B Governance Policy
 
-* **Frontend Client:** React (Next.js / Vite), TailwindCSS, Lucide Icons, WebSocket / Server-Sent Events (SSE) streaming client, i18next (KZ/RU/EN localization).
-* **Backend API Gateway:** Python 3.11+, FastAPI (asynchronous ASGI framework), Pydantic v2 schemas.
-* **Vector Database & Search:** Qdrant (HNSW vector indexing, payload metadata filtering by language, document ID, section, and effective date).
-* **AI & Orchestration:** LlamaIndex / LangChain, BGE-M3 / Cohere Multilingual dense embeddings, Cross-Encoder re-ranker.
-* **LLM Engine:** Google Gemini 2.5 Flash (primary cloud LLM for high speed and multilingual fluency) with an abstracted provider pattern enabling on-premise execution via Llama-3-8B-Instruct.
-* **Cache & State Store:** Redis (session states, query embedding cache, rate limiting).
-* **Evaluation Framework:** Ragas / TruLens (Faithfulness, Answer Relevance, Context Recall).
-* **Infrastructure:** Docker, Docker Compose, Nginx reverse proxy.
+This repository strictly enforces **Track B (Engineering Governance & Zero-Defect Challenge)**:
 
----
-
-## 4. Project Scope & Ingestion Boundaries
-
-For the pilot deployment (MVP), the knowledge base is scoped strictly to 5 core approved institutional documents of Astana IT University:
-1. **AITU Academic Policy** (*Академическая политика AITU*) — grading, academic integrity, course registration, dismissal, readmission.
-2. **Student Handbook** (*Справочник-путеводитель студента*) — university services directory, campus procedures, structural divisions.
-3. **Midterm & Final Examination Regulations** (*Положение о проведении текущего контроля и промежуточной аттестации*) — FX/F retakes, appeal procedures, summer term.
-4. **Credit Technology & GPA Calculation Regulations** (*Положение об организации учебного процесса по кредитной технологии*) — ECTS conversion, trimester/cumulative GPA thresholds.
-5. **Scholarship & Tuition Discount Rules** (*Правила назначения академических стипендий и ректорских грантов/скидок*) — eligibility criteria, academic ranking.
+1. **Zero Direct Pushes to `main`:** Protected via GitHub Branch Protection (`Require a pull request before merging`, `Require approvals = 1`, `Dismiss stale approvals`, `Do not allow bypassing the above settings`, force-push & deletion blocked).
+2. **Feature Branch Naming:** `<type>/<issue-id>-<short-slug>` (e.g., `chore/1-repo-governance-ci`, `docs/2-charter-and-mvp`, `feat/4-backend-scaffold-tests`).
+3. **Issue-Linked Commits & PRs:** Every commit references its GitHub Issue (`(#N)`) and every PR uses [.github/pull_request_template.md](./.github/pull_request_template.md) with `Closes #N`.
+4. **Automated & Manual QA Gates:** GitHub Actions ([governance-ci.yml](./.github/workflows/governance-ci.yml)) runs **PR Traceability Check** and **Automated Governance & Unit Tests** (`pytest -v tests/`) on every PR; peer reviewers verify [docs/QA_CHECKLIST.md](./docs/QA_CHECKLIST.md) before approving.
+5. **Task Board Hygiene:** [GitHub Projects Board](https://github.com/Baknur1/capstone-project/projects) tracks columns `Charter & Setup`, `To Do (MVP)`, `In Progress` (WIP limit `<= 2` tasks/person), `Review / QA`, and `Done` with `Assignee`, `Priority (P1/P2)`, `CLO Tag`, and `Due Date`.
 
 ---
 
-## 5. Repository Structure
+## 5. Technology Stack & Pilot Scope
+
+- **Frontend:** React (Next.js / Vite), TailwindCSS, SSE/WebSocket streaming client, i18next (KZ/RU/EN).
+- **Backend API Gateway:** Python 3.11+, FastAPI, Pydantic v2, Redis cache & rate limiting.
+- **Vector Search & AI:** Qdrant (HNSW + payload filtering), `BGE-M3` + BM25 hybrid retrieval, `bge-reranker-v2-m3`, Google Gemini 2.5 Flash (with abstract `BaseLLMClient` fallback to Llama-3-8B-Instruct), Ragas evaluation.
+- **Pilot Knowledge Base (5 Core AITU Regulations):** Academic Policy, Student Handbook, Midterm & Final Examination Regulations, Credit Technology & GPA Regulations, Scholarship & Tuition Discount Rules.
+
+---
+
+## 6. Repository Structure
 
 ```text
 capstone-project/
-├── .gitignore                          <- Standardized ignore rules for Python, Node, and secrets
-├── README.md                           <- Root project overview and tracking guide
-├── docs/                               <- Project documentation for all development stages
-│   ├── project_proposal.md             <- Project proposal, objectives, and scope
-│   ├── evidence_of_relevance.md        <- Stakeholder interviews and empirical findings
-│   ├── requirements_specification.md   <- Functional & non-functional requirements
-│   ├── literature_review.md            <- State-of-the-art review (14 sources)
-│   ├── existing_system_comparison.md   <- Benchmark matrix of comparable tools
-│   ├── technology_comparison.md        <- Architectural trade-off analysis
-│   ├── ux_prototype.md                 <- Interface wireframes and API I/O contracts
-│   ├── verification_and_risks.md       <- Test plan, Ragas metrics, and risk register
-│   └── supervisor_feedback.md          <- Architecture review & iteration log
-├── diagrams/                           <- Architecture and modeling assets
-│   ├── system_context.png              <- System Context Diagram export
-│   ├── use_case.png                    <- Use Case Diagram export
-│   ├── component_diagram.png           <- Component Diagram export
-│   └── sources/                        <- Editable source diagrams (.drawio)
-└── src/                                <- Source code (populated in implementation stages)
-    └── .gitkeep
+├── .github/
+│   ├── pull_request_template.md        <- Track B standardized PR & QA template
+│   └── workflows/
+│       └── governance-ci.yml           <- Automated PR traceability & pytest CI
+├── .gitignore                          <- Python, Node, secrets & cache ignore rules
+├── README.md                           <- Project overview & CLO1/CLO3 evidence index
+├── requirements.txt                    <- Backend scaffold & pytest dependencies (PR #9)
+├── docs/
+│   ├── CHARTER.md                      <- CLO1: Unified 5-section Project Charter
+│   ├── MVP.md                          <- CLO1: Agreed MVP matrix, DoD & v2 rationale
+│   ├── PRIOR_WORK.md                   <- CLO3: Baseline snapshot at commit 5818c01
+│   ├── RACI.md                         <- CLO3: Individual responsibilities & handoff plan
+│   ├── QA_CHECKLIST.md                 <- Track B: Automated & manual QA gates
+│   ├── SUBMISSION_EVIDENCE.md          <- End-to-end Charter -> Issue -> PR -> Commit audit
+│   ├── project_proposal.md             <- Prior work: Initial proposal
+│   ├── evidence_of_relevance.md        <- Prior work: Stakeholder interviews
+│   ├── requirements_specification.md   <- Prior work: SRS (FR-01..08, NFR-01..06)
+│   ├── literature_review.md            <- Prior work: 14-paper RAG review
+│   ├── existing_system_comparison.md   <- Prior work: 4-system benchmark matrix
+│   ├── technology_comparison.md        <- Prior work: Tech stack trade-offs
+│   ├── ux_prototype.md                 <- Prior work: UI wireframes & API contracts
+│   ├── verification_and_risks.md       <- Prior work: 75-question benchmark & risk register
+│   ├── supervisor_feedback.md          <- Prior work: Architecture review log
+│   └── assets/wireframes/              <- 5 UI wireframe screen exports
+├── diagrams/
+│   ├── system_context.png              <- C4 System Context Diagram
+│   ├── use_case.png                    <- UML Use Case Diagram (70% attendance aligned)
+│   ├── component_diagram.png           <- 4-Layer Component Architecture Diagram
+│   └── sources/                        <- Editable .drawio sources
+├── src/
+│   └── backend/                        <- FastAPI gateway scaffold (`app.py`, PR #9)
+└── tests/
+    ├── test_governance.py              <- Automated layout, link & secret checks
+    └── test_api.py                     <- Automated FastAPI endpoint & guardrail tests (PR #9)
 ```
 
 ---
 
-## 6. Project Management and Tracking
-
-Project activities, milestones, and individual task ownership are tracked on the project task board:
-
-* **Task Board URL:** [GitHub Projects Board](https://github.com/Baknur1/capstone-project/projects)
-* **Baseline Research & Architecture Artifacts:**
-  * Project Proposal & Scope (`docs/project_proposal.md`)
-  * Technology Stack Evaluation & Architecture Modeling (`docs/technology_comparison.md`, `diagrams/`)
-  * Verification Plan, Performance Baseline & Risk Register (`docs/verification_and_risks.md`)
-  * User Interviews & Requirements Specification (`docs/evidence_of_relevance.md`, `docs/requirements_specification.md`)
-  * Literature Review & Comparative System Analysis (`docs/literature_review.md`, `docs/existing_system_comparison.md`)
-  * Web Platform UX Scenarios & Wireframes (`docs/ux_prototype.md`)
-
----
-
-## 7. Development Status & Next Steps
-
-* **Current Stage:** Project Initiation & Baseline Setup — Domain analysis, stakeholder discovery, architecture modeling, evaluation benchmarking design, and workspace setup.
-* **Upcoming Milestones:**
-  1. ETL parser implementation for AITU PDF regulations with hierarchical structural chunking.
-  2. Qdrant vector database initialization with dense embeddings (`BGE-M3`) and payload filtering.
-  3. FastAPI backend endpoint implementation with streaming WebSocket and citation generation.
-  4. React web platform buildout (student chat, citation drawer, GPA/attendance calculators, moderator portal).
-  5. Quantitative evaluation run over the 75-question ground truth benchmark using Ragas.
-
-## 8. Installation and Setup
-
-> **Note on Current Stage:** This baseline repository focuses on project initiation, architectural design, domain analysis, empirical evidence gathering, and delivery governance setup.
-
-Once the implementation milestone starts, the platform will be executable using Docker Compose:
+## 7. Quick Start & Local Verification
 
 ```bash
 # Clone the repository
 git clone https://github.com/Baknur1/capstone-project.git
 cd capstone-project
+
+# Verify baseline snapshot integrity (Prior-Work state)
+git show --stat 5818c01
+
+# Verify zero direct pushes to main after baseline
+git log --first-parent --oneline 5818c01..main
+
+# Install dependencies and run automated QA test suite
+pip install -r requirements.txt
+pytest -v tests/
 ```
