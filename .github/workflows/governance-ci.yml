@@ -1,0 +1,60 @@
+name: Governance & QA CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  pr-traceability:
+    name: PR Traceability Check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify PR links to an Issue and includes QA checklist
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+
+          title = os.environ.get("PR_TITLE", "")
+          body = os.environ.get("PR_BODY", "") or ""
+
+          errors = []
+          if not re.search(r"#\d+", title) and not re.search(r"(Closes|Fixes|Resolves)\s+#\d+", body, re.IGNORECASE):
+              errors.append("PR title or body must reference an Issue ID (e.g. '(#1)' or 'Closes #1').")
+
+          if "QA Checklist" not in body and "- [x]" not in body.lower():
+              errors.append("PR description must use the repository PR template and include a completed QA checklist.")
+
+          if errors:
+              for err in errors:
+                  print(f"::error::{err}")
+              sys.exit(1)
+
+          print("PR traceability check passed.")
+          EOF
+
+  automated-qa:
+    name: Automated Governance & Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run pytest suite
+        run: pytest -v tests/
